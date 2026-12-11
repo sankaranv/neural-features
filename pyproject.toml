@@ -1,0 +1,35 @@
+[project]
+name = "neural-features"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "accelerate>=1.15.0",
+    "datasets>=5.1.0",
+    "einops>=0.8.2",
+    "h5py>=3.16.0",
+    "matplotlib>=3.11.2",
+    "nnsight>=0.8.1",
+    "numpy>=2.4.6",
+    "pandas>=3.1.0",
+    "scipy>=1.17.1",
+    "torch>=2.14.1",
+    "tqdm>=4.70.1",
+    "transformers>=5.22.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.3",
+]
+
+# CUDA 12.6 wheels on Linux: the cluster's GPUs span sm_52 (Titan X) to sm_89
+# (L4), and later CUDA builds drop the older architectures. Elsewhere (the
+# laptop) torch comes from PyPI.
+[tool.uv.sources]
+torch = { index = "pytorch-cu126", marker = "sys_platform == 'linux'" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
